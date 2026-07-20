@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس السادس: السؤال عن الاتجاهات</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --primary-pastel: #e3f2fd;
+            --primary-accent: #64b5f6;
+            --primary-dark: #1976d2;
+            --secondary-pastel: #f3e5f5;
+            --success-color: #a5d6a7;
+            --success-text: #1b5e20;
+            --error-color: #ef9a9a;
+            --error-text: #b71c1c;
+            --text-color: #333333;
+            --border-radius: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--bg-color);
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-pastel);
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+        }
+
+        h2 {
+            color: #666;
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            font-weight: normal;
+        }
+
+        .student-info {
+            margin-bottom: 25px;
+            background-color: var(--primary-pastel);
+            padding: 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .student-info label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background-color: #ffffff;
+            border: 2px solid var(--primary-pastel);
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary-pastel);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary-accent);
+            background-color: var(--primary-pastel);
+        }
+
+        .match-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 48%;
+        }
+
+        .match-item {
+            background-color: #fff;
+            border: 2px solid var(--secondary-pastel);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .match-item.selected {
+            background-color: var(--secondary-pastel);
+            border-color: #ba68c8;
+        }
+
+        .match-item.matched {
+            background-color: #e8f5e9;
+            border-color: #81c784;
+            cursor: default;
+        }
+
+        .drag-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .draggable {
+            background-color: var(--secondary-pastel);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .dropzone {
+            display: inline-block;
+            min-width: 100px;
+            height: 35px;
+            border: 2px dashed var(--primary-accent);
+            border-radius: 8px;
+            vertical-align: middle;
+            margin: 0 5px;
+            background-color: #fff;
+            text-align: center;
+            line-height: 35px;
+        }
+
+        .order-list {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order-item {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .image-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .image-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: var(--primary-pastel);
+            border-radius: 12px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: var(--primary-dark);
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.correct {
+            background-color: var(--success-color);
+            color: var(--success-text);
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background-color: var(--error-color);
+            color: var(--error-text);
+            display: block;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: var(--primary-accent);
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: #9e9e9e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #616161;
+        }
+
+        .results-card {
+            text-align: center;
+        }
+
+        .stars {
+            font-size: 2rem;
+            color: #fbc02d;
+            margin: 10px 0;
+        }
+
+        .score-text {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        #submit-msg {
+            margin-top: 15px;
+            color: var(--success-text);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الدرس السادس</h1>
+        <h2>Lesson 6</h2>
+        <h3>السؤال عن الاتجاهات / Asking for Directions</h3>
+    </header>
+
+    <div class="student-info" id="student-section">
+        <label for="student-name">اسم الطالب / Student Name:</label>
+        <input type="text" id="student-name" placeholder="أدخل اسمك هنا / Enter your name">
+    </div>
+
+    <!-- Activity 1 -->
+    <div class="card active" id="act1">
+        <div class="activity-title">Activity 1: اختر الإجابة الصحيحة / Choose the Correct Answer</div>
+        <p>لو سمحتي، اروح ازاي .........؟</p>
+        <div class="options-group" id="q1-options">
+            <button class="option-btn" onclick="selectOption(this, 'q1')">السوبر ماركت</button>
+            <button class="option-btn" onclick="selectOption(this, 'q1')">الشاطئ</button>
+            <button class="option-btn" onclick="selectOption(this, 'q1')">المطار</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(1)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Activity 2 -->
+    <div class="card" id="act2">
+        <div class="activity-title">Activity 2: صح أم خطأ / True or False</div>
+        <div style="margin-bottom: 20px;">
+            <p>1. "Tamaam shokran" means "You're welcome".</p>
+            <button class="option-btn" onclick="selectOption(this, 'q2_1')">صح / True</button>
+            <button class="option-btn" onclick="selectOption(this, 'q2_1')">خطأ / False</button>
+        </div>
+        <div>
+            <p>2. The supermarket is on the left side ("'ala eidek esh-shemal").</p>
+            <button class="option-btn" onclick="selectOption(this, 'q2_2')">صح / True</button>
+            <button class="option-btn" onclick="selectOption(this, 'q2_2')">خطأ / False</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(2)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Activity 3 -->
+    <div class="card" id="act3">
+        <div class="activity-title">Activity 3: وصل / Match</div>
+        <p>Match the Arabic place to its English meaning:</p>
+        <div class="match-container">
+            <div class="match-column" id="arabic-list">
+                <div class="match-item" onclick="selectMatch(this, 'ar')" data-val="صيدلية">صيدلية</div>
+                <div class="match-item" onclick="selectMatch(this, 'ar')" data-val="مستشفى">مستشفى</div>
+                <div class="match-item" onclick="selectMatch(this, 'ar')" data-val="بنك">بنك</div>
+            </div>
+            <div class="match-column" id="english-list">
+                <div class="match-item" onclick="selectMatch(this, 'en')" data-val="Bank">Bank</div>
+                <div class="match-item" onclick="selectMatch(this, 'en')" data-val="Pharmacy">Pharmacy</div>
+                <div class="match-item" onclick="selectMatch(this, 'en')" data-val="Hospital">Hospital</div>
+            </div>
+        </div>
+        <div class="feedback" id="fb3"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(3)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Activity 4 -->
+    <div class="card" id="act4">
+        <div class="activity-title">Activity 4: اسحب الكلمة المناسبة / Drag and Drop</div>
+        <p>Drag the correct word to complete the sentence:</p>
+        <div class="drag-container">
+            <div class="draggable" draggable="true" ondragstart="drag(event)" id="drag1">يمين</div>
+            <div class="draggable" draggable="true" ondragstart="drag(event)" id="drag2">مطار</div>
+        </div>
+        <p>ادخلي الشارع اللي جاي <span class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)" id="drop1"></span> هتالقي السوبر ماركت.</p>
+        <div class="feedback" id="fb4"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(4)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Activity 5 -->
+    <div class="card" id="act5">
+        <div class="activity-title">Activity 5: رتب المحادثة / Put the Dialogue in Order</div>
+        <p>Drag and reorder lines to make the correct dialogue:</p>
+        <ul class="order-list" id="sortable-list">
+            <li class="order-item" draggable="true" ondragstart="dragSort(event)" ondragover="allowDrop(event)" ondrop="dropSort(event)">العفو</li>
+            <li class="order-item" draggable="true" ondragstart="dragSort(event)" ondragover="allowDrop(event)" ondrop="dropSort(event)">لو سمحتي، اروح ازاي السوبر ماركت؟</li>
+            <li class="order-item" draggable="true" ondragstart="dragSort(event)" ondragover="allowDrop(event)" ondrop="dropSort(event)">تمام شكراً</li>
+            <li class="order-item" draggable="true" ondragstart="dragSort(event)" ondragover="allowDrop(event)" ondrop="dropSort(event)">ادخلي الشارع اللي جاي يمين هتالقي السوبر ماركت على ايدك الشمال.</li>
+        </ul>
+        <div class="feedback" id="fb5"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(5)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Activity 6 -->
+    <div class="card" id="act6">
+        <div class="activity-title">Activity 6: اكتب الكلمة / Type the Word</div>
+        <p>Type the correct Arabic name for this place:</p>
+        <div class="image-container">
+            <div class="image-placeholder">🏥</div>
+        </div>
+        <input type="text" class="text-input" id="q6-input" placeholder="اكتب الكلمة هنا...">
+        <div class="feedback" id="fb6"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="checkAnswer(6)">Check Answer</button>
+        </div>
+    </div>
+
+    <!-- Final Results Page -->
+    <div class="card results-card" id="act-results">
+        <div class="activity-title">النتيجة النهائية / Final Score</div>
+        <div class="score-text" id="score-display">0 / 6</div>
+        <div class="score-text" id="percentage-display">0%</div>
+        <div class="stars" id="stars-display"></div>
+        
+        <form id="formspree-form" action="https://formspree.io/f/mgogynln" method="POST" onsubmit="submitFormspree(event)">
+            <input type="hidden" name="Student Name" id="form-name">
+            <input type="hidden" name="Date" id="form-date">
+            <input type="hidden" name="Time Spent" id="form-time">
+            <input type="hidden" name="Final Score" id="form-score">
+            <input type="hidden" name="Percentage" id="form-percentage">
+            <input type="hidden" name="Activity 1 Answer" id="form-a1">
+            <input type="hidden" name="Activity 2 Answer 1" id="form-a2-1">
+            <input type="hidden" name="Activity 2 Answer 2" id="form-a2-2">
+            <input type="hidden" name="Activity 3 Answer" id="form-a3">
+            <input type="hidden" name="Activity 4 Answer" id="form-a4">
+            <input type="hidden" name="Activity 5 Answer" id="form-a5">
+            <input type="hidden" name="Activity 6 Answer" id="form-a6">
+
+            <button type="submit" class="btn" style="background-color: #4caf50; margin-top: 15px;">Submit Answers</button>
+        </form>
+        <div id="submit-msg"></div>
+    </div>
+
+    <!-- Global Navigation -->
+    <div style="display: flex; justify-content: space-between; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+        <button class="btn btn-secondary" id="prev-btn" onclick="changeCard(-1)" disabled>Previous</button>
+        <button class="btn btn-secondary" onclick="restartWorksheet()">Restart Worksheet</button>
+        <button class="btn btn-secondary" id="next-btn" onclick="changeCard(1)">Next</button>
+    </div>
+</div>
+
+<script>
+    let currentCard = 1;
+    const totalCards = 6;
+    let attempts = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+    let scores = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+    let startTime = new Date();
+
+    // User Selection tracking
+    let selections = {
+        q1: "",
+        q2_1: "",
+        q2_2: "",
+        q3: {},
+        q4: "",
+        q5: [],
+        q6: ""
+    };
+
+    function changeCard(dir) {
+        if (dir === 1 && currentCard === totalCards) {
+            showResults();
+            return;
+        }
+        document.getElementById(`act${currentCard}`).classList.remove('active');
+        currentCard += dir;
+        if (currentCard < 1) currentCard = 1;
+        if (currentCard > totalCards) currentCard = totalCards;
+        
+        document.getElementById(`act${currentCard}`).classList.add('active');
+        document.getElementById('act-results').classList.remove('active');
+
+        document.getElementById('prev-btn').disabled = (currentCard === 1);
+        document.getElementById('next-btn').innerText = (currentCard === totalCards) ? 'Finish' : 'Next';
+    }
+
+    function selectOption(btn, group) {
+        let parent = btn.parentElement;
+        let btns = parent.querySelectorAll('.option-btn');
+        btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selections[group] = btn.innerText.trim();
+    }
+
+    // Matching logic
+    let selectedAr = null;
+    let selectedEn = null;
+
+    function selectMatch(el, lang) {
+        if (el.classList.contains('matched')) return;
+
+        if (lang === 'ar') {
+            document.querySelectorAll('#arabic-list .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAr = el;
+        } else {
+            document.querySelectorAll('#english-list .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedEn = el;
+        }
+
+        if (selectedAr && selectedEn) {
+            selections.q3[selectedAr.getAttribute('data-val')] = selectedEn.getAttribute('data-val');
+            selectedAr.classList.remove('selected');
+            selectedEn.classList.remove('selected');
+            selectedAr.classList.add('matched');
+            selectedEn.classList.add('matched');
+            selectedAr = null;
+            selectedEn = null;
+        }
+    }
+
+    // Drag and Drop
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    function drop(ev) {
+        ev.preventDefault();
+        var data = ev.dataTransfer.getData("text");
+        var draggedEl = document.getElementById(data);
+        ev.target.innerHTML = '';
+        ev.target.appendChild(draggedEl);
+        selections.q4 = draggedEl.innerText.trim();
+    }
+
+    // Sort Dialogue
+    let draggedItem = null;
+    function dragSort(e) { draggedItem = e.target; }
+    function dropSort(e) {
+        e.preventDefault();
+        if (e.target.tagName === 'LI' && e.target !== draggedItem) {
+            let list = document.getElementById('sortable-list');
+            let items = Array.from(list.children);
+            let draggedIndex = items.indexOf(draggedItem);
+            let targetIndex = items.indexOf(e.target);
+            if (draggedIndex < targetIndex) {
+                e.target.after(draggedItem);
+            } else {
+                e.target.before(draggedItem);
+            }
+        }
+    }
+
+    function checkAnswer(act) {
+        attempts[act]++;
+        let isCorrect = false;
+        let fb = document.getElementById(`fb${act}`);
+        let correctText = "";
+
+        if (act === 1) {
+            isCorrect = (selections.q1.includes("السوبر ماركت"));
+            correctText = "السوبر ماركت";
+        } else if (act === 2) {
+            isCorrect = (selections.q2_1.includes("خطأ") && selections.q2_2.includes("صح"));
+            correctText = "1: خطأ / False, 2: صح / True";
+        } else if (act === 3) {
+            isCorrect = (selections.q3["صيدلية"] === "Pharmacy" && 
+                         selections.q3["مستشفى"] === "Hospital" && 
+                         selections.q3["بنك"] === "Bank");
+            correctText = "صيدلية -> Pharmacy, مستشفى -> Hospital, بنك -> Bank";
+        } else if (act === 4) {
+            isCorrect = (selections.q4 === "يمين");
+            correctText = "يمين";
+        } else if (act === 5) {
+            let items = Array.from(document.querySelectorAll('#sortable-list li')).map(li => li.innerText.trim());
+            let expected = [
+                "لو سمحتي، اروح ازاي السوبر ماركت؟",
+                "ادخلي الشارع اللي جاي يمين هتالقي السوبر ماركت على ايدك الشمال.",
+                "تمام شكراً",
+                "العفو"
+            ];
+            isCorrect = JSON.stringify(items) === JSON.stringify(expected);
+            correctText = expected.join(" -> ");
+        } else if (act === 6) {
+            let input = document.getElementById('q6-input').value.trim();
+            isCorrect = (input === "مستشفى");
+            correctText = "مستشفى";
+        }
+
+        if (isCorrect) {
+            scores[act] = 1;
+            fb.className = "feedback correct";
+            fb.innerText = "✅ صحيح!\nCorrect!";
+        } else {
+            scores[act] = 0;
+            fb.className = "feedback incorrect";
+            if (attempts[act] >= 3) {
+                fb.innerText = `❌ حاول مرة أخرى.\nTry Again.\n\nالإجابة الصحيحة هي: ${correctText}`;
+            } else {
+                fb.innerText = "❌ حاول مرة أخرى.\nTry Again.";
+            }
+        }
+    }
+
+    function showResults() {
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        document.getElementById('act-results').classList.add('active');
+        document.getElementById('next-btn').disabled = true;
+
+        let totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+        let percentage = Math.round((totalScore / 6) * 100);
+
+        document.getElementById('score-display').innerText = `${totalScore} / 6`;
+        document.getElementById('percentage-display').innerText = `${percentage}%`;
+
+        let stars = "";
+        if (percentage >= 85) stars = "Excellent ⭐⭐⭐";
+        else if (percentage >= 60) stars = "Very Good ⭐⭐";
+        else if (percentage >= 40) stars = "Good ⭐";
+        else stars = "Try Again";
+
+        document.getElementById('stars-display').innerText = stars;
+    }
+
+    function restartWorksheet() {
+        attempts = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+        scores = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+        selections = {q1: "", q2_1: "", q2_2: "", q3: {}, q4: "", q5: [], q6: ""};
+        document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.innerText = ''; });
+        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.match-item').forEach(m => m.classList.remove('selected', 'matched'));
+        document.getElementById('q6-input').value = '';
+        document.getElementById('drop1').innerHTML = '';
+        
+        currentCard = 1;
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        document.getElementById('act1').classList.add('active');
+        document.getElementById('prev-btn').disabled = true;
+        document.getElementById('next-btn').disabled = false;
+        document.getElementById('next-btn').innerText = 'Next';
+        document.getElementById('submit-msg').innerText = '';
+        startTime = new Date();
+    }
+
+    function submitFormspree(e) {
+        e.preventDefault();
+        
+        let name = document.getElementById('student-name').value.trim();
+        if (!name) {
+            alert("Please enter student name.");
+            return;
+        }
+
+        let endTime = new Date();
+        let timeSpent = Math.round((endTime - startTime) / 1000) + " seconds";
+        let totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+        let percentage = Math.round((totalScore / 6) * 100) + "%";
+
+        // Collect answers
+        let orderItems = Array.from(document.querySelectorAll('#sortable-list li')).map(li => li.innerText.trim());
+
+        document.getElementById('form-name').value = name;
+        document.getElementById('form-date').value = new Date().toLocaleDateString();
+        document.getElementById('form-time').value = timeSpent;
+        document.getElementById('form-score').value = totalScore + " / 6";
+        document.getElementById('form-percentage').value = percentage;
+        document.getElementById('form-a1').value = selections.q1;
+        document.getElementById('form-a2-1').value = selections.q2_1;
+        document.getElementById('form-a2-2').value = selections.q2_2;
+        document.getElementById('form-a3').value = JSON.stringify(selections.q3);
+        document.getElementById('form-a4').value = selections.q4;
+        document.getElementById('form-a5').value = orderItems.join(" -> ");
+        document.getElementById('form-a6').value = document.getElementById('q6-input').value.trim();
+
+        let form = document.getElementById('formspree-form');
+        let data = new FormData(form);
+
+        fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                document.getElementById('submit-msg').innerText = "تم إرسال إجاباتك بنجاح.\nYour answers have been submitted successfully.";
+            } else {
+                document.getElementById('submit-msg').innerText = "حدث خطأ أثناء الإرسال. حاول مرة أخرى.";
+            }
+        }).catch(error => {
+            document.getElementById('submit-msg').innerText = "حدث خطأ أثناء الإرسال. حاول مرة أخرى.";
+        });
+    }
+</script>
+
+</body>
+</html>
